@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鹦鹉汩汩的小天地 - 我的虎皮鹦鹉</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f9f0;
+            color: #333;
+            line-height: 1.6;
+            background-image: linear-gradient(to bottom, #f0f9f0, #e0f2e0);
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: #4CAF50;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* 主要内容区域 */
+        main {
+            margin-top: 80px;
+        }
+        
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            text-align: center;
+            padding-top: 40px;
+            padding-bottom: 60px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            color: #2E7D32;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        /* 宠物主图容器 */
+        .pet-img-container {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 12px solid #A5D6A7;
+            box-shadow: 0 15px 35px rgba(76, 175, 80, 0.3);
+            margin: 0 auto;
+            overflow: hidden;
+            background-color: #fff;
+        }
+        
+        /* 自适应图片样式 */
+        .pet-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 通用样式 */
+        h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #2E7D32;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #4CAF50;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .intro-box {
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #C8E6C9;
+        }
+        
+        /* 关于区域 */
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        /* 关于图片容器 */
+        .about-img-container {
+            width: 250px;
+            height: 250px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .about-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h3 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .pet-info-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #E8F5E9;
+        }
+        
+        .pet-info-item strong {
+            color: #2E7D32;
+            display: inline-block;
+            width: 120px;
+        }
+        
+        /* 特点区域 */
+        .features {
+            background-color: #E8F5E9;
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid #C8E6C9;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-item {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border-top: 5px solid #4CAF50;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.2);
+        }
+        
+        .feature-item i {
+            font-size: 40px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        /* 相册区域 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .photo-container {
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .photo-container:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 日常区域 */
+        .schedule {
+            background-color: #E8F5E9;
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid #C8E6C9;
+        }
+        
+        .schedule-item {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .schedule-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        
+        .schedule-item i {
+            font-size: 24px;
+            color: #4CAF50;
+            margin-right: 20px;
+            width: 40px;
+            text-align: center;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #2E7D32;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        footer h2 {
+            color: white;
+        }
+        
+        footer h2:after {
+            background-color: #A5D6A7;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .contact-info {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+        }
+        
+        .social-icons {
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: white;
+            color: #2E7D32;
+            transform: translateY(-5px);
+        }
+        
+        /* 图片提示 */
+        .photo-tip {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #F1F8E9;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .pet-img-container {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .photo-container {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .pet-img-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .about-img-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 60px 15px;
+            }
+        }
+        
+        /* 小鸟装饰 */
+        .bird-decoration {
+            position: absolute;
+            font-size: 24px;
+            color: #4CAF50;
+            opacity: 0.7;
+        }
+        
+        /* 动画效果 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-dove"></i> 鹦鹉汩汩
+            </div>
+            <ul>
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于汩汩</a></li>
+                <li><a href="#features">特点</a></li>
+                <li><a href="#gallery">相册</a></li>
+                <li><a href="#schedule">日常</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 首页英雄区域 -->
+        <section id="home" class="hero">
+            <h1>欢迎来到<span id="pet-name">汩汩</span>的鹦鹉乐园</h1>
+            <p>这是一只聪明活泼的虎皮鹦鹉，每天用它美妙的歌声和调皮的举动给我们带来无限欢乐</p>
+            
+            <!-- 宠物主图 -->
+            <div class="pet-img-container floating">
+                <img id="main-pet-img" src="gg1.jpg" alt="鹦鹉汩汩" onerror="this.src='https://images.unsplash.com/photo-1551085254-e96b210db58a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'">
+            </div>
+            
+            <div class="photo-tip">
+                <i class="fas fa-info-circle"></i> 提示：汩汩是一只聪明的小鹦鹉
+            </div>
+        </section>
+
+        <!-- 关于宠物 -->
+        <section id="about">
+            <h2>关于汩汩</h2>
+            <div class="intro-box">
+                <div class="about-content">
+                    <!-- 宠物介绍图片 -->
+                    <div class="about-img-container">
+                        <img id="about-pet-img" src="gg2.jpg" alt="鹦鹉汩汩" onerror="this.src='https://images.unsplash.com/photo-1596276020586-43c14247aa60?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'">
+                    </div>
+                    <div class="about-text">
+                        <h3>基本信息</h3>
+                        <div class="pet-info-item"><strong>名字：</strong>汩汩</div>
+                        <div class="pet-info-item"><strong>种类：</strong>虎皮鹦鹉</div>
+                        <div class="pet-info-item"><strong>年龄：</strong>1岁</div>
+                        <div class="pet-info-item"><strong>生日：</strong>2024年10月1日</div>
+                        <div class="pet-info-item"><strong>最喜欢：</strong>镜子、铃铛玩具</div>
+                        
+                        <br>
+                        <h3>性格特点</h3>
+                        <p>汩汩是一只特别活泼可爱、调皮聪明的小鹦鹉。它喜欢在笼子里飞来飞去，特别喜欢照镜子，每次看到镜子都会兴奋地叽叽喳喳叫个不停。它还很聪明，已经学会了几个简单的口哨声，每天早晨都会用美妙的歌声叫我们起床。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 宠物的特点 -->
+        <section id="features">
+            <h2>汩汩的可爱之处</h2>
+            <div class="features">
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-feather-alt"></i>
+                        <h3>羽毛华丽</h3>
+                        <p>拥有漂亮的虎皮斑纹羽毛，蓝绿色相间，在阳光下闪闪发光</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-music"></i>
+                        <h3>歌声美妙</h3>
+                        <p>会模仿各种声音，已经学会了简单的口哨旋律</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mirror"></i>
+                        <h3>喜欢镜子</h3>
+                        <p>对镜子特别着迷，经常对着镜子里的自己叽叽喳喳说话</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-brain"></i>
+                        <h3>聪明伶俐</h3>
+                        <p>学习能力很强，已经能听懂自己的名字和一些简单指令</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 宠物相册 -->
+        <section id="gallery">
+            <h2>汩汩的成长相册</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #666;">记录<span id="pet-name-gallery">汩汩</span>的每一个可爱瞬间</p>
+            
+            <div class="gallery-grid" id="gallery-container">
+                <!-- 相册图片 -->
+                <div class="photo-container">
+                    <img src="gg1.jpg" alt="汩汩的照片1" onerror="this.src='https://images.unsplash.com/photo-1551085254-e96b210db58a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="photo-container">
+                    <img src="gg2.jpg" alt="汩汩的照片2" onerror="this.src='https://images.unsplash.com/photo-1596276020586-43c14247aa60?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="photo-container">
+                    <img src="gg3.jpg" alt="汩汩的照片3" onerror="this.src='https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="photo-container">
+                    <img src="gg4.jpg" alt="汩汩的照片4" onerror="this.src='https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="photo-container">
+                    <img src="gg5.jpg" alt="汩汩的照片5" onerror="this.src='https://images.unsplash.com/photo-1519150268069-c094cfc0b3c8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="photo-container">
+                    <img src="gg6.jpg" alt="汩汩的照片6" onerror="this.src='https://images.unsplash.com/photo-1596276020586-43c14247aa60?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'">
+                </div>
+            </div>
+            
+            <div class="photo-tip">
+                <i class="fas fa-camera"></i> 提示：汩汩是一只可爱的小鹦鹉
+            </div>
+        </section>
+
+        <!-- 日常作息 -->
+        <section id="schedule">
+            <h2>汩汩的日常生活</h2>
+            <div class="schedule">
+                <div class="schedule-item">
+                    <i class="fas fa-sun"></i>
+                    <div>
+                        <h3>早上 7:00 - 起床唱歌</h3>
+                        <p>用美妙的歌声迎接新的一天，清脆的鸣叫是最好的闹钟</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <i class="fas fa-seedling"></i>
+                    <div>
+                        <h3>早上 8:00 - 早餐时间</h3>
+                        <p>享用新鲜的鸟粮、蔬菜和水果，最喜欢吃小米和苹果</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <i class="fas fa-play-circle"></i>
+                    <div>
+                        <h3>上午 10:00 - 游戏时间</h3>
+                        <p>在笼子里玩耍，特别喜欢镜子、铃铛和彩色玩具</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <i class="fas fa-bath"></i>
+                    <div>
+                        <h3>中午 12:00 - 洗澡时间</h3>
+                        <p>喜欢在水盆里扑腾，清洗漂亮的羽毛</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <i class="fas fa-feather"></i>
+                    <div>
+                        <h3>下午 2:00 - 午休理毛</h3>
+                        <p>梳理羽毛，小憩一会儿，为下午的活动养精蓄锐</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <i class="fas fa-home"></i>
+                    <div>
+                        <h3>晚上 8:00 - 归巢休息</h3>
+                        <p>回到温暖的小窝，准备进入梦乡</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer id="contact">
+        <h2>保持联系</h2>
+        <p>如果你想了解更多关于<span id="pet-name-footer">汩汩</span>的故事，或者分享你家宠物的趣事</p>
+        
+        <div class="contact-info">
+            <p><i class="fas fa-user"></i> 主人：[文文]</p>
+            <p><i class="fas fa-envelope"></i> 邮箱：3199704668@qq.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> 城市：[湖北省]</p>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-weixin"></i></a>
+            <a href="#"><i class="fab fa-weibo"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fas fa-dove"></i></a>
+        </div>
+        
+        <p style="margin-top: 30px; opacity: 0.8;">&copy; 2024 鹦鹉汩汩的专属网站 | 用❤️为可爱鹦鹉制作的小天地</p>
+    </footer>
+
+    <script>
+        // 平滑滚动导航
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 添加一些交互效果
+        const featureItems = document.querySelectorAll('.feature-item');
+        featureItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 15px 35px rgba(76, 175, 80, 0.3)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 5px 20px rgba(0,0,0,0.05)';
+            });
+        });
+        
+        // 页面加载时的提示
+        window.addEventListener('load', function() {
+            console.log("🦜 欢迎来到鹦鹉汩汩的网站！");
+            console.log("📸 请记得将你的鹦鹉照片命名为gg1.jpg到gg6.jpg，放入与网页相同的文件夹");
+            
+            // 检查图片是否加载成功
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.onerror = function() {
+                    console.log(`⚠️ 图片 ${this.src} 加载失败，已使用备用图片`);
+                };
+            });
+        });
+        
+        // 简单的图片预览功能
+        const galleryImages = document.querySelectorAll('.photo-container img');
+        galleryImages.forEach((img, index) => {
+            img.addEventListener('click', function() {
+                alert(`查看汩汩的照片 ${index + 1} - 点击右上角关闭`);
+            });
+        });
+    </script>
+</body>
+</html>
